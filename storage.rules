@@ -1,0 +1,11 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // PDF 업로드: 관리자(내부망)가 업로드, Cloud Functions가 읽기
+    match /quizPdfs/{allPaths=**} {
+      allow read: if false;   // Cloud Functions Admin SDK로만 읽기
+      allow write: if request.resource.size < 10 * 1024 * 1024
+                   && request.resource.contentType == 'application/pdf';
+    }
+  }
+}

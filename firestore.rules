@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // quizSets: active 세트 읽기 공개, 쓰기는 모두 허용 (MVP: 내부망 운영)
+    match /quizSets/{setId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // questions: 읽기/쓰기 허용
+    match /quizSets/{setId}/questions/{questionId} {
+      allow read, write: if true;
+    }
+
+    // submissions: 누구나 생성/읽기 허용
+    match /quizSets/{setId}/submissions/{submissionId} {
+      allow read, create: if true;
+      allow update, delete: if false;
+    }
+
+    // leaderboards: 읽기/쓰기 허용
+    match /leaderboards/{setId} {
+      allow read, write: if true;
+    }
+  }
+}
