@@ -8,3 +8,5 @@ functions/node_modules/
 firebase-debug.log
 api.md
 *.local
+
+.vercel

@@ -14,7 +14,7 @@ interface QuizSession {
 }
 
 interface AppStore extends QuizSession {
-  setNickname: (nickname: string, department?: string) => void
+  setNickname: (nickname: string, department?: string | null) => void
   setCurrentSet: (set: QuizSet, questions: Question[]) => void
   recordAnswer: (questionId: string, answer: string, timeSpentMs: number) => void
   nextQuestion: () => void
@@ -38,7 +38,7 @@ export const useStore = create<AppStore>()(
       ...initialSession,
 
       setNickname: (nickname, department = null) =>
-        set({ nickname, department }),
+        set({ nickname, department: department ?? null }),
 
       setCurrentSet: (currentSet, questions) =>
         set({
